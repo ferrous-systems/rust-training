@@ -75,7 +75,7 @@ the nrf9160-hal's `memory.x` file for an example.
   * Typically SVC calls
 * See
   [Zephyr](https://zephyrproject.org/zephyr-weekly-update-rust-coming-to-zephyr/)
-  and [RTEMS](https://docs.rtems.org/branches/master/user/rust/index.html)
+  and [RTEMS](https://docs.rtems.org/branches/main/user/rust/index.html)
 
 Note:
 
