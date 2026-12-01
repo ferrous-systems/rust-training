@@ -108,7 +108,7 @@ do {
 
 becomes
 
-```rust,ignore
+```rust ignore
 # fn do_thing() {}
 # fn condition() -> bool { false }
 loop {
@@ -396,7 +396,7 @@ Prefixing members is considered bad practice in Rust.
 
 Advanced note: If a member is itself a callable function, force member resolution first, by enclosing the member access in parentheses:
 
-```rust,ignore
+```rust ignore
 (self.callable_member)();
 ```
 
