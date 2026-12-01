@@ -85,7 +85,8 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
         run: |
          just ferrocene-qemu-aarch64v8a
@@ -100,7 +101,8 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
         run: |
          just ferrocene-qemu-aarch32v8r
@@ -115,7 +117,8 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
         run: |
          just ferrocene-qemu-thumbv7em
