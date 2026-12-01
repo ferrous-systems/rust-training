@@ -38,13 +38,13 @@ use std::cell::UnsafeCell;
 fn main() {
     let x: UnsafeCell<i32> = UnsafeCell::new(42);
 
-    let exc_ref: &mut i32 = unsafe { &mut *x.get() };
+    let exc_ref: &mut i32 = unsafe { x.as_mut_unchecked() };
     *exc_ref += 27;
     drop(exc_ref);
 
-    let shared_1: &i32 = unsafe { &*x.get() };
+    let shared_1: &i32 = unsafe { x.as_ref_unchecked() };
     assert_eq!(*shared_1, 42 + 27);
-    let shared_2: &i32 = unsafe { &*x.get() };
+    let shared_2: &i32 = unsafe { x.as_ref_unchecked() };
     assert_eq!(*shared_1, *shared_2);
 }
 ```
