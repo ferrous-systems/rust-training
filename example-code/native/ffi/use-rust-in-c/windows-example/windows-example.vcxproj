@@ -108,13 +108,15 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(ProjectDir)\..\target\debug\ffi_use_rust_in_c.lib;kernel32.lib;advapi32.lib;ntdll.lib;userenv.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- note: native-static-libs: kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib synchronization.lib /defaultlib:msvcrt -->
+      <AdditionalDependencies>$(ProjectDir)\..\target\debug\ffi_use_rust_in_c.lib;kernel32.lib;ntdll.lib;userenv.lib;ws2_32.lib;dbghelp.lib;synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(ProjectDir)\..
-cargo build --locked
-</Command>
+      <Command>
+      cd $(ProjectDir)\..
+      cargo rustc --locked --  --print native-static-libs 
+      </Command>
     </PreBuildEvent>
     <PreBuildEvent>
       <Message>Build Rust library (debug)</Message>
@@ -134,13 +136,15 @@ cargo build --locked
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>$(ProjectDir)\..\target\release\ffi_use_rust_in_c.lib;kernel32.lib;advapi32.lib;ntdll.lib;userenv.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- note: native-static-libs: kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib synchronization.lib /defaultlib:msvcrt -->
+      <AdditionalDependencies>$(ProjectDir)\..\target\release\ffi_use_rust_in_c.lib;kernel32.lib;ntdll.lib;userenv.lib;ws2_32.lib;dbghelp.lib;synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(ProjectPath)\..
-cargo build --release --locked
-</Command>
+      <Command>
+      cd $(ProjectDir)\..
+      cargo rustc --locked --release --  --print native-static-libs 
+      </Command>
     </PreBuildEvent>
     <PreBuildEvent>
       <Message>Build Rust library (release)</Message>
