@@ -89,7 +89,7 @@ SVC is the Arm mnemonic for performing a system call. These are also known as
 * Enforces isolation between tasks - has to use SVC calls
 * Rust does not currently support [RWPI] or [ROPI] code
 * Rust has some support for [PIC/PIE] code
-  * But then you have to write a dynamic linker for fix the code at load time
+  * But then you have to write a dynamic linker to fix the code at load time
 * See [TockOS](https://tockos.org) or Linux/macOS/Windows/QNX...
 
 [RWPI]: https://developer.arm.com/documentation/dui0774/l/Compiler-Command-line-Options/-frwpi---fno-rwpi?lang=en
