@@ -85,10 +85,10 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
-        run: |
-         just ferrocene-qemu-aarch64v8a
+        run: just ferrocene-qemu-aarch64v8a
 
   ferrocene-qemu-aarch32v8r:
     name: Build qemu-aarch32v8r with Ferrocene
@@ -100,10 +100,10 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
-        run: |
-         just ferrocene-qemu-aarch32v8r
+        run: just ferrocene-qemu-aarch32v8r
 
   ferrocene-qemu-thumbv7em:
     name: Build qemu-thumbv7em with Ferrocene
@@ -115,10 +115,10 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           criticalup: v1.1.0
-      - env:
+      - if: ${{ env.CRITICALUP_TOKEN != '' }}
+        env:
           CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
-        run: |
-         just ferrocene-qemu-thumbv7em
+        run: just ferrocene-qemu-thumbv7em
 
   eg-native-ffi-use-c-in-rust:
     name: Build Example ffi-use-c-in-rust
@@ -192,8 +192,7 @@ jobs:
         with:
           cache: example-code/qemu-aarch64v8a
           target: aarch64-unknown-none
-      - run: |
-          rustup component add rust-src
+      - run: rustup component add rust-src
       - run: just build-qemu-aarch64v8a
 
   eg-qemu-aarch32v8r:

@@ -1,6 +1,5 @@
-# Common steps we do in most of our jobs
-
 name: Setup a Job
+description: Common steps we do in most of our jobs
 
 inputs:
   criticalup:
