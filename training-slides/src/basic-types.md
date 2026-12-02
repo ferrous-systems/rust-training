@@ -131,7 +131,7 @@ fn main() {
 
 ## Character Literals
 
-```rust ignore
+```rust compile_fail
 fn main() {
     // U+1F468 U+200D U+1F469 U+200D U+1F467 U+200D U+1F467
     let seven_chars_emoji = '👨‍👩‍👧‍👧'; // Error: char must be one codepoint long
