@@ -88,8 +88,14 @@ Note:
   `select` or hits a timeout.
 - The driver should then stop the hardware operation, which usually involves disabling the module
   interrupt as a minimum.
-- Our UART driver does this in the `Drop` impl of its transmission future by disabling the
-  TX interrupt.
+
+## Custom cancellation
+
+- In driver code which uses `poll_fn` inside the implementation, we can use drop guards to
+  perform any necessary handling on transfer cancellations.
+- Our UART driver [defines](https://github.com/ferrous-systems/rust-training/blob/3a9e0a9654fbd9727626ee2beb91fec64ae58309/example-code/qemu-common/src/cmsdk_uart/asynch.rs#L226)
+  and [uses](https://github.com/ferrous-systems/rust-training/blob/3a9e0a9654fbd9727626ee2beb91fec64ae58309/example-code/qemu-common/src/cmsdk_uart/asynch.rs#L189)
+  such a guard.
 
 ## Under the hood of `embassy-time`
 
